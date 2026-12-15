@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>শুভ বিজয় দিবস</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;900&display=swap');
+:root{--green:#006a4e;--deep:#013f2e;--red:#f42a41;--gold:#ffbf3f;--cream:#fff8e9;--ink:#10251d}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--deep);color:#fff;font-family:"Hind Siliguri","Noto Serif Bengali",system-ui,sans-serif;overflow-x:hidden;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.display{font-family:"Noto Serif Bengali","Hind Siliguri",serif}
+.screen{display:none;min-height:100dvh;flex-direction:column;align-items:center;justify-content:center;padding:24px 18px;position:relative}
+.screen.active{display:flex}
+#pin{background:radial-gradient(circle at 15% 10%,rgba(255,191,63,.25),transparent 32%),radial-gradient(circle at 90% 30%,rgba(244,42,65,.25),transparent 30%),var(--deep)}
+#home{background:var(--green)}
+h1{margin:0;font-weight:900;line-height:1.05;overflow-wrap:anywhere}
+.badge{display:inline-block;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);border-radius:99px;padding:6px 14px;font-weight:600;font-size:.9rem}
+.card{background:var(--cream);color:var(--ink);border-radius:28px;padding:22px;width:100%;max-width:440px;box-shadow:0 28px 70px rgba(0,0,0,.35);margin-top:22px}
+.card h2{margin:0;font-size:1.6rem}
+.card p{color:#52525b}
+.pins{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-top:20px}
+.pins input{width:100%;height:56px;text-align:center;font-size:1.4rem;font-weight:700;color:var(--deep);background:#fff;border:2px solid #e4e4e7;border-radius:12px;outline:none;padding:0}
+.pins input:focus{border-color:var(--green);box-shadow:0 0 0 4px rgba(0,106,78,.15)}
+.pins.err input{border-color:var(--red)}
+.pins.err{animation:shake .42s}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(5px)}}
+.msg{min-height:26px;text-align:center;margin:10px 0 2px;color:#c81e32;font-weight:700}
+button{font-family:inherit;cursor:pointer}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;width:100%;border:0;border-radius:99px;padding:10px 20px;font-size:1.1rem;font-weight:700;transition:.15s}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:var(--green);color:#fff}
+.btn.primary:hover{background:#00563f}
+.btn.primary:disabled{background:#d4d4d8;color:#71717a;cursor:not-allowed}
+.btn.light{background:#fff;border:1px solid #e4e4e7;color:#3f3f46;margin-top:10px;min-height:44px;font-size:1rem}
+.hint{margin:16px 0 0;padding-top:14px;border-top:1px solid #e4e4e7;text-align:center;font-size:.9rem;color:#71717a}
+.flag{position:relative;width:100%;max-width:640px;aspect-ratio:3/2;background:var(--green);border-radius:28px;box-shadow:0 28px 70px rgba(0,0,0,.28),0 0 0 1px rgba(255,255,255,.25);overflow:hidden}
+.flag i{position:absolute;left:36%;top:50%;height:58%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:var(--red);box-shadow:0 0 50px rgba(244,42,65,.25)}
+#home h1{font-size:clamp(2.6rem,11vw,5.4rem);margin-top:14px;animation:glow 2.8s ease-in-out infinite}
+@keyframes glow{0%,100%{text-shadow:0 4px 24px rgba(255,255,255,.28)}50%{text-shadow:0 4px 36px rgba(255,191,63,.65)}}
+.gold{color:#ffd977;font-weight:600}
+.sub{font-size:clamp(1.05rem,4.5vw,1.5rem);font-weight:500;opacity:.92;margin:10px 0 0}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:24px;width:100%;max-width:560px}
+.row .btn{width:auto;flex:1 1 200px}
+.btn.white{background:#fff;color:#01442f;box-shadow:0 10px 25px rgba(0,0,0,.2)}
+.btn.white:hover{background:#fff0c8}
+.btn.ghost{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.45);color:#fff}
+.btn.ghost:hover{background:rgba(255,255,255,.2)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.player{margin-top:22px;width:100%;max-width:600px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:24px;padding:18px 18px 14px;text-align:center}
+.player .now{font-weight:700;color:#ffd977;display:flex;align-items:center;justify-content:center;gap:8px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--gold);animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.lyrics{margin:14px 0 12px;font-size:clamp(1.05rem,4.3vw,1.4rem);font-weight:600;line-height:1.7;overflow-wrap:anywhere}
+.drive{width:100%;height:90px;border:0;border-radius:14px;background:#fff;margin-top:6px}
+.note{margin-top:10px;font-size:.9rem;color:rgba(255,255,255,.85)}
+.note a{color:#ffd977;text-decoration:underline}
+.foot{margin-top:26px;font-size:.85rem;color:rgba(255,255,255,.7)}
+.confetti{position:absolute;top:0;border-radius:99px;opacity:.9;animation:fall linear infinite;pointer-events:none}
+@keyframes fall{0%{transform:translateY(-8vh) rotate(0)}100%{transform:translateY(112vh) rotate(340deg)}}
+@media (prefers-reduced-motion:reduce){.confetti,#home h1,.dot{animation:none}}
+@media (min-width:640px){.pins input{height:66px;font-size:1.8rem;border-radius:16px}.pins{gap:8px}.card{padding:28px}}
+</style>
+</head>
+<body>
+
+<main id="pin" class="screen active">
+  <span class="badge">বাংলাদেশ · ১৬ ডিসেম্বর</span>
+  <h1 class="display" style="font-size:clamp(3rem,13vw,5.4rem);margin-top:18px;text-align:center">বিজয় <span style="color:var(--gold)">দিবস</span></h1>
+  <p style="max-width:420px;text-align:center;font-size:1.15rem;opacity:.88;margin:12px 0 0">সঠিক পিন দিয়ে বিজয়ের উৎসবে প্রবেশ করো।</p>
+  <div class="card" id="card">
+    <h2 class="display">PIN দাও</h2>
+    <p style="margin:4px 0 0;font-size:.95rem">আটটি ঘরে পিন লিখো</p>
+    <div class="pins" id="pins" aria-label="আট অঙ্কের পিন"></div>
+    <div class="msg" id="msg" aria-live="polite"></div>
+    <button class="btn primary" id="enter" disabled>প্রবেশ করো ➜</button>
+    <button class="btn light" id="clear">মুছে ফেলো</button>
+    <p class="hint">পিন মনে রাখার সহজ উপায়: বিজয় দিবসের তারিখ ও বিজয়ের বছর</p>
+  </div>
+</main>
+
+<main id="home" class="screen">
+  <div id="confetti" aria-hidden="true" style="position:absolute;inset:0;overflow:hidden;pointer-events:none"></div>
+  <div class="flag" style="position:relative;z-index:1"><i></i></div>
+  <p class="gold" style="margin:22px 0 0;z-index:1">✦ বিজয়ের আনন্দে একসাথে</p>
+  <h1 class="display" style="z-index:1;text-align:center">শুভ বিজয় দিবস</h1>
+  <p class="sub" style="z-index:1;text-align:center">১৬ ডিসেম্বর - মহান বিজয় দিবস</p>
+
+  <div class="row" style="z-index:1">
+    <button class="btn white" id="play">♫ জাতীয় সংগীত শুনুন</button>
+    <button class="btn ghost" id="stop" disabled>◼ সংগীত বন্ধ করো</button>
+  </div>
+
+  <div class="player" id="player" style="z-index:1;display:none" aria-live="polite">
+    <div class="now"><span class="dot"></span> জাতীয়তার গান</div>
+    <div class="lyrics"> <br> </div>
+    <iframe id="drive" class="drive" allow="autoplay" title="জাতীয়তার সংগীত"></iframe>
+    <p class="note"> <a href="https://drive.google.com/file/d/18KsHoAr63iFY2MAgfXJMB6HYYi7c2Ouz/view?usp=drivesdk" target="_blank" rel="noopener"> Play </a></p>
+  </div>
+
+  <button class="btn white" id="logout" style="z-index:1;margin-top:32px;width:auto;padding:10px 30px">⏻ বের হও</button>
+  <p class="foot" style="z-index:1">লাল-সবুজের ভালোবাসা ছড়িয়ে দাও</p>
+</main>
+
+<script>
+(function(){
+  var PIN = "16121971";
+  var FILE_ID = "18KsHoAr63iFY2MAgfXJMB6HYYi7c2Ouz";
+  var pinEl = document.getElementById("pins");
+  var msg = document.getElementById("msg");
+  var enter = document.getElementById("enter");
+  var inputs = [];
+
+  for (var i = 0; i < 8; i++) {
+    var inp = document.createElement("input");
+    inp.type = "text"; inp.inputMode = "numeric"; inp.maxLength = 1;
+    inp.autocomplete = "one-time-code";
+    inp.setAttribute("aria-label", (i + 1) + " নম্বর অঙ্ক");
+    (function(idx, el){
+      el.addEventListener("input", function(){
+        el.value = el.value.replace(/\D/g, "").slice(-1);
+        pinEl.classList.remove("err"); msg.textContent = "";
+        if (el.value && idx < 7) inputs[idx + 1].focus();
+        sync();
+      });
+      el.addEventListener("keydown", function(e){
+        if (e.key === "Backspace" && !el.value && idx > 0) inputs[idx - 1].focus();
+        if (e.key === "ArrowLeft" && idx > 0) inputs[idx - 1].focus();
+        if (e.key === "ArrowRight" && idx < 7) inputs[idx + 1].focus();
+        if (e.key === "Enter") tryEnter();
+      });
+      el.addEventListener("focus", function(){ el.select(); });
+    })(i, inp);
+    inputs.push(inp); pinEl.appendChild(inp);
+  }
+
+  function value(){ return inputs.map(function(x){ return x.value; }).join(""); }
+  function sync(){ enter.disabled = value().length !== 8; }
+  function reset(){ inputs.forEach(function(x){ x.value = ""; }); sync(); inputs[0].focus(); }
+
+  function tryEnter(){
+    if (value().length !== 8) return;
+    if (value() === PIN) { show("home"); }
+    else {
+      pinEl.classList.remove("err"); void pinEl.offsetWidth; pinEl.classList.add("err");
+      msg.textContent = "ভুল পিন! আবার চেষ্টা করো";
+      reset();
+    }
+  }
+  enter.addEventListener("click", tryEnter);
+  document.getElementById("clear").addEventListener("click", function(){ pinEl.classList.remove("err"); msg.textContent = ""; reset(); });
+
+  function show(id){
+    document.querySelectorAll(".screen").forEach(function(s){ s.classList.toggle("active", s.id === id); });
+    if (id === "pin") reset();
+  }
+
+  var cf = document.getElementById("confetti");
+  [["6%",9,"#FFBF3F","0s","7s"],["18%",7,"#F42A41","1.2s","8s"],["31%",11,"#fff",".4s","6s"],["47%",7,"#FFD977","2s","9s"],["61%",10,"#F42A41",".8s","7.5s"],["76%",7,"#fff","1.6s","8.5s"],["89%",9,"#FFBF3F",".2s","6.8s"]].forEach(function(c){
+    var s = document.createElement("span"); s.className = "confetti";
+    s.style.cssText = "left:" + c[0] + ";width:" + c[1] + "px;height:" + (c[1] * 1.5) + "px;background:" + c[2] + ";animation-delay:" + c[3] + ";animation-duration:" + c[4];
+    cf.appendChild(s);
+  });
+
+  // Google Drive
+  var drive = document.getElementById("drive");
+  var play = document.getElementById("play");
+  var stop = document.getElementById("stop");
+  var player = document.getElementById("player");
+
+  function playing(on){
+    player.style.display = on ? "block" : "none";
+    stop.disabled = !on; play.disabled = on;
+  }
+  function closePlayer(){
+    drive.src = "about:blank";
+    playing(false);
+  }
+  play.addEventListener("click", function(){
+    drive.src = "https://drive.google.com/file/d/" + FILE_ID + "/preview";
+    playing(true);
+  });
+  stop.addEventListener("click", closePlayer);
+
+  document.getElementById("logout").addEventListener("click", function(){
+    closePlayer();
+    show("pin");
+  });
+
+  inputs[0].focus();
+})();
+</script>
+</body>
+</html>
